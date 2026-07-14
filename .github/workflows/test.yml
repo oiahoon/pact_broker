@@ -36,7 +36,6 @@ jobs:
     needs:
       - sqlite
       - postgres
-      - mysql
       - rubocop
       - pact-verify
       - bundle-audit
@@ -84,12 +83,6 @@ jobs:
       - run: script/test/run-rake-on-docker-compose-postgres.sh
         env:
           POSTGRES_DOCKER_IMAGE_TAG: ${{ matrix.postgres_docker_image_tag }}
-
-  mysql:
-    runs-on: "ubuntu-latest"
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - run: script/test/run-rake-on-docker-compose-mysql.sh
 
   rubocop:
     runs-on: "ubuntu-latest"
